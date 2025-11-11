@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS api_keys (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    api_key VARCHAR(255) UNIQUE NOT NULL,
+    user_id INT,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS coupons (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(50) UNIQUE NOT NULL,
+    discount_percent INT NOT NULL CHECK (discount_percent BETWEEN 1 AND 100),
+    valid_until DATE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT IGNORE INTO api_keys (api_key, user_id) VALUES 
+('test_key_123', 1),
+('secure_key_456', 2);
+
+INSERT IGNORE INTO coupons (code, discount_percent, valid_until) VALUES 
+('WELCOME10', 10, '2025-12-31'),
+('SUMMER25', 25, '2025-08-31'),
+('WINTER15', 15, '2025-02-28');
